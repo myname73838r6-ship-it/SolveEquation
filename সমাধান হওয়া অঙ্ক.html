@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>সমাধান হওয়া অঙ্ক – গণিতের বিখ্যাত প্রমাণ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600&family=Noto+Serif+Bengali:wght@600;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#fbfcfe;--grid:#d7e3f4;--margin:#e46b6b;--ink:#17233b;--muted:#55617a;--card:#ffffff;--line:#c9d4e6;--blue:#2447a8;--mark:#fff1a8;
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){--bg:#111a2b;--grid:#1d2a44;--margin:#b85a5a;--ink:#eaf0fb;--muted:#a3b0c8;--card:#18233a;--line:#2f3f5f;--blue:#8fb0ff;--mark:#5b4d12}
+}
+:root[data-theme="dark"]{--bg:#111a2b;--grid:#1d2a44;--margin:#b85a5a;--ink:#eaf0fb;--muted:#a3b0c8;--card:#18233a;--line:#2f3f5f;--blue:#8fb0ff;--mark:#5b4d12}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);font-family:"Hind Siliguri","Noto Sans Bengali",system-ui,sans-serif;font-size:17px;line-height:1.75;
+  background-color:var(--bg);
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:28px 28px}
+h1,h2,h3{font-family:"Noto Serif Bengali","Hind Siliguri",serif;line-height:1.4;margin:0}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.page{max-width:820px;margin:0 auto;padding:36px 20px 20px 32px;border-left:2px solid var(--margin);background:linear-gradient(90deg,transparent,transparent);min-height:100vh}
+h1{font-size:clamp(30px,6vw,50px);font-weight:800}
+.sub{color:var(--muted);max-width:34em;margin:12px 0 22px}
+.note{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:14px 16px;margin-bottom:24px;font-size:16px}
+.tools{display:grid;gap:12px;margin-bottom:22px}
+input[type=search]{width:100%;font:inherit;padding:11px 14px;border:2px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chips button{font:inherit;font-size:15px;padding:6px 14px;border-radius:999px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.chips button[aria-pressed="true"]{background:var(--blue);border-color:var(--blue);color:var(--bg)}
+.count{color:var(--muted);font-size:15px;margin-bottom:10px}
+.list{display:grid;gap:14px}
+details{background:var(--card);border:1px solid var(--line);border-radius:10px}
+summary{cursor:pointer;padding:16px 18px;list-style:none;display:grid;grid-template-columns:1fr auto;gap:4px 14px;align-items:start}
+summary::-webkit-details-marker{display:none}
+summary h2{font-size:20px}
+.yr{font-weight:600;color:var(--blue);white-space:nowrap}
+.tag{grid-column:1/-1;color:var(--muted);font-size:15px}
+.body{padding:0 18px 18px;border-top:1px dashed var(--line)}
+.body dt{font-weight:600;margin-top:12px;color:var(--blue)}
+.body dd{margin:2px 0 0}
+details[open] summary h2{text-decoration:underline;text-decoration-color:var(--mark);text-decoration-thickness:8px;text-underline-offset:-3px;text-decoration-skip-ink:none}
+.empty{padding:24px;text-align:center;color:var(--muted)}
+.open{margin-top:44px;padding-top:24px;border-top:2px solid var(--ink)}
+.open h2{font-size:24px;margin-bottom:8px}
+.open ul{padding-left:20px;margin:8px 0}
+footer{color:var(--muted);font-size:14px;padding:24px 0 36px}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="page">
+  <h1>সমাধান হওয়া অঙ্ক</h1>
+  <p class="sub">মানুষ যেসব বিখ্যাত গাণিতিক প্রশ্নের উত্তর খুঁজে পেয়েছে, কে কবে পেয়েছেন আর মূল ধারণাটা কী, সহজ ভাষায়।</p>
+  <div class="note">পৃথিবীর সব সমাধান করা অঙ্ক এক জায়গায় রাখা সম্ভব নয়, কারণ লাখ লাখ উপপাদ্য প্রমাণিত হয়েছে আর প্রতিদিন নতুন প্রমাণ যোগ হচ্ছে। তাই এখানে সবচেয়ে বিখ্যাত ও ইতিহাস বদলে দেওয়া ১৫টি সমাধান আছে।</div>
+
+  <div class="tools">
+    <input type="search" id="q" placeholder="নাম, গণিতবিদ বা সাল দিয়ে খুঁজুন" aria-label="খুঁজুন">
+    <div class="chips" id="chips" role="group" aria-label="বিভাগ"></div>
+  </div>
+  <div class="count" id="count" role="status"></div>
+  <div class="list" id="list"></div>
+
+  <div class="open">
+    <h2>যেগুলো এখনো অমীমাংসিত</h2>
+    <p>ক্লে ম্যাথমেটিক্স ইনস্টিটিউট ২০০০ সালে সাতটি "সহস্রাব্দ সমস্যা" ঘোষণা করেছিল, প্রতিটির জন্য ১০ লাখ ডলার পুরস্কার। এখন পর্যন্ত সমাধান হয়েছে একটি, পয়েনকারে অনুমান। বাকিগুলোর মধ্যে আছে:</p>
+    <ul><li>রিম্যান অনুমান</li><li>P বনাম NP সমস্যা</li><li>নেভিয়ার–স্টোকস সমীকরণের সমাধানের অস্তিত্ব ও মসৃণতা</li></ul>
+    <p>গোল্ডবাখ অনুমান (২-এর চেয়ে বড় প্রতিটি জোড় সংখ্যা দুটি মৌলিকের যোগফল) ২৮০ বছরের বেশি সময় ধরে অপ্রমাণিত।</p>
+  </div>
+  <footer>এই তালিকা সংক্ষিপ্ত পরিচিতি। বিস্তারিত প্রমাণের জন্য মূল গবেষণাপত্র ও পাঠ্যবই দেখুন।</footer>
+</div>
+
+<script>
+var P=[
+{t:"মৌলিক সংখ্যা অসীম",f:"সংখ্যাতত্ত্ব",y:"প্রায় খ্রি.পূ. ৩০০",k:"ইউক্লিড",q:"মৌলিক সংখ্যা কি কখনো শেষ হয়ে যায়?",a:"না, মৌলিক সংখ্যা অসীম।",i:"ধরুন সব মৌলিক সংখ্যার তালিকা p₁, p₂, … pₙ। এবার N = p₁×p₂×…×pₙ + 1 নিন। এদের কোনোটি N-কে ভাগ করে না, তাই হয় N নিজেই মৌলিক, নয়তো তালিকার বাইরের কোনো মৌলিক N-কে ভাগ করে। তালিকা তাহলে সম্পূর্ণ ছিল না।"},
+{t:"√২ অমূলদ সংখ্যা",f:"সংখ্যাতত্ত্ব",y:"খ্রি.পূ. ৫ম শতক (আনুমানিক)",k:"পীথাগোরীয় গণিতবিদেরা",q:"বর্গের কর্ণ ও বাহুর অনুপাত কি দুটি পূর্ণসংখ্যার ভগ্নাংশ হতে পারে?",a:"না, √২-কে a/b আকারে লেখা যায় না।",i:"ধরুন √২ = a/b, যেখানে ভগ্নাংশটি আর সরল হয় না। তাহলে a² = 2b², অর্থাৎ a জোড়। a = 2c ধরলে b² = 2c², ফলে b-ও জোড়। এটি ভগ্নাংশ সরল না হওয়ার সঙ্গে বিরোধ।"},
+{t:"কনিগসবার্গের সাত সেতু",f:"গ্রাফ তত্ত্ব",y:"১৭৩৬",k:"লেওনার্ড অয়লার",q:"শহরের সাতটি সেতু প্রতিটি ঠিক একবার পেরিয়ে কি শুরুর জায়গায় ফেরা যায়?",a:"না, সম্ভব নয়।",i:"অয়লার ভূখণ্ডগুলোকে বিন্দু আর সেতুগুলোকে রেখা ধরলেন। এমন পথ থাকতে হলে প্রতিটি বিন্দুতে জোড় সংখ্যক রেখা মিলতে হবে। এখানে চারটি বিন্দুতেই বিজোড় সংখ্যক রেখা, তাই অসম্ভব। এখান থেকেই গ্রাফ তত্ত্বের শুরু।"},
+{t:"বাসেল সমস্যা",f:"বিশ্লেষণ",y:"১৭৩৪",k:"লেওনার্ড অয়লার",q:"১ + ১/৪ + ১/৯ + ১/১৬ + … এই অসীম ধারার যোগফল কত?",a:"π²/৬ (প্রায় ১.৬৪৫)।",i:"অয়লার sin(x)/x-কে অসীম গুণফল হিসেবে লিখে x² এর সহগ মেলালেন। দুই দিক থেকে পাওয়া সহগ সমান করতেই π²/৬ বেরিয়ে এল। গোলাকার ও বৃত্তের π এখানে পূর্ণসংখ্যার বর্গের যোগফলে হাজির হওয়ায় সবাই অবাক হয়েছিলেন।"},
+{t:"পঞ্চঘাত সমীকরণের সাধারণ সূত্র নেই",f:"বীজগণিত",y:"১৮২৪",k:"নিলস হেনরিক অ্যাবেল (আগে আংশিক কাজ করেন পাওলো রুফিনি)",q:"x⁵ + … = 0 ধরনের সমীকরণের মূল কি যোগ, গুণ ও মূল চিহ্ন দিয়ে একটি সূত্রে লেখা যায়?",a:"না, ঘাত ৫ বা তার বেশি হলে এমন সাধারণ সূত্র নেই।",i:"অ্যাবেল দেখান যে এমন কোনো সূত্র থাকলে তা মূলগুলোর বিন্যাসের কিছু নিয়ম মানত, যা পঞ্চঘাতে মেলে না। পরে এভারিস্ত গালোয়া গ্রুপ ব্যবহার করে কোন সমীকরণ সূত্রে মেলে আর কোনটি মেলে না তার পূর্ণ ব্যাখ্যা দেন।"},
+{t:"বৃত্তের সমান ক্ষেত্রফলের বর্গ আঁকা অসম্ভব",f:"জ্যামিতি ও টপোলজি",y:"১৮৮২",k:"ফার্দিনান্ড ফন লিন্ডেমান",q:"শুধু পরকলা ও দাগবিহীন স্কেল দিয়ে কি কোনো বৃত্তের সমান ক্ষেত্রফলের বর্গ আঁকা যায়?",a:"না, যায় না।",i:"পরকলা-স্কেলে শুধু বীজগাণিতিক সংখ্যার দৈর্ঘ্য আঁকা যায়। লিন্ডেমান প্রমাণ করেন π একটি তুরীয় সংখ্যা, অর্থাৎ কোনো পূর্ণসংখ্যা-সহগের বহুপদীর মূল নয়। তাই √π দৈর্ঘ্য আঁকা অসম্ভব।"},
+{t:"বাস্তব সংখ্যা গণনা করে শেষ করা যায় না",f:"যুক্তি ও সেট",y:"১৮৯১",k:"গেওর্গ ক্যান্টর",q:"সব অসীম সেট কি সমান ‘বড়’?",a:"না, বাস্তব সংখ্যা স্বাভাবিক সংখ্যার চেয়ে ‘বেশি’ অসীম।",i:"কর্ণ যুক্তি: ধরুন ০ থেকে ১-এর সব দশমিক সংখ্যা একটি তালিকায় সাজানো। প্রথম সংখ্যার প্রথম অঙ্ক, দ্বিতীয়টির দ্বিতীয় অঙ্ক, এভাবে প্রতিটি কর্ণ-অঙ্ক বদলে নতুন একটি সংখ্যা বানান। সেটি তালিকার কোনোটির সঙ্গেই মেলে না।"},
+{t:"মৌলিক সংখ্যা উপপাদ্য",f:"সংখ্যাতত্ত্ব",y:"১৮৯৬",k:"জাক আদামার ও শার্ল দ্য লা ভ্যালে পুসাঁ (স্বতন্ত্রভাবে)",q:"n পর্যন্ত কতগুলো মৌলিক সংখ্যা আছে, তার মোটামুটি হিসাব কী?",a:"প্রায় n / ln(n) টি, n যত বড় হয় আনুমানিক মান তত নিখুঁত হয়।",i:"গাউস ও লেজান্ড্র এই অনুমান আগেই করেছিলেন। প্রমাণে জটিল বিশ্লেষণ আর রিম্যান জিটা ফাংশন কাজে লাগে। মূল ধাপ হলো দেখানো যে জিটা ফাংশন Re(s) = ১ রেখায় শূন্য হয় না।"},
+{t:"গোডেলের অসম্পূর্ণতা উপপাদ্য",f:"যুক্তি ও সেট",y:"১৯৩১",k:"কুর্ট গোডেল",q:"গণিতের সব সত্য কি কয়েকটি স্বতঃসিদ্ধ থেকে প্রমাণ করা যায়?",a:"না, যথেষ্ট শক্তিশালী ধারাবাহিক ব্যবস্থায় এমন সত্য উক্তি থাকে যা সেই ব্যবস্থার ভেতরে প্রমাণ করা যায় না।",i:"গোডেল উক্তিগুলোকে সংখ্যায় রূপ দিয়ে এমন একটি উক্তি বানান যা বলে ‘আমাকে এই ব্যবস্থায় প্রমাণ করা যাবে না’। প্রমাণ করা গেলে ব্যবস্থাটি অসঙ্গত হয়ে পড়ে। এটি হিলবার্টের স্বপ্নের উত্তর দিল।"},
+{t:"চার রঙের উপপাদ্য",f:"গ্রাফ তত্ত্ব",y:"১৯৭৬",k:"কেনেথ অ্যাপেল ও ভলফগ্যাং হাকেন",q:"যেকোনো মানচিত্রে পাশাপাশি দুটি দেশে আলাদা রং দিতে সর্বোচ্চ কয়টি রং লাগে?",a:"চারটি রংই যথেষ্ট।",i:"১৮৫২ সালে ফ্রান্সিস গুথ্রি প্রশ্নটি তোলেন। অ্যাপেল ও হাকেন সব মানচিত্রকে কয়েক শ ‘অনিবার্য’ নকশায় ভেঙে কম্পিউটার দিয়ে প্রতিটি যাচাই করেন। এটি কম্পিউটার-সহায়তায় প্রমাণিত প্রথম বড় উপপাদ্য, যা নিয়ে তখন বিতর্কও হয়েছিল।"},
+{t:"শেষ ফার্মার উপপাদ্য",f:"সংখ্যাতত্ত্ব",y:"১৯৯৪ (প্রকাশ ১৯৯৫)",k:"অ্যান্ড্রু ওয়াইলস (ত্রুটি সারাতে সহযোগী রিচার্ড টেলর)",q:"n > ২ হলে xⁿ + yⁿ = zⁿ সমীকরণের কি ধনাত্মক পূর্ণসংখ্যায় সমাধান আছে?",a:"না, নেই। প্রশ্নটি ফার্মা ১৬৩৭ সালে লিখে গিয়েছিলেন।",i:"গেরহার্ড ফ্রে দেখান সমাধান থাকলে একটি বিশেষ উপবৃত্তীয় বক্ররেখা পাওয়া যেত, যা ‘মডুলার’ হতে পারে না। কেন রিবেট তা প্রমাণ করেন। ওয়াইলস দেখান যে এই ধরনের সব বক্ররেখাই মডুলার। তাই বিরোধ।"},
+{t:"কেপলার অনুমান",f:"জ্যামিতি ও টপোলজি",y:"১৯৯৮ (পূর্ণ যাচাই ২০১৪)",k:"টমাস হেলস",q:"একই আকারের গোলক সবচেয়ে ঘন করে সাজানোর উপায় কী?",a:"দোকানে কমলালেবু যেভাবে পিরামিড করে সাজানো হয়, সেটিই সর্বোত্তম। তাতে জায়গার প্রায় ৭৪% ভরে।",i:"১৬১১ সালে কেপলার অনুমান করেন। হেলস অসংখ্য বিন্যাসকে কম্পিউটারে যাচাই করেন। প্রমাণটি এত বড় ছিল যে ফ্লাইস্পেক প্রকল্পে কম্পিউটার-যাচাইকৃত রূপে সম্পূর্ণ করতে ২০১৪ সাল লেগেছে।"},
+{t:"কাতালানের অনুমান",f:"সংখ্যাতত্ত্ব",y:"২০০২",k:"প্রিডা মিহাইলেস্কু",q:"পরপর দুটি পূর্ণ ঘাত (বর্গ, ঘন ইত্যাদি) কোথায় মেলে?",a:"কেবল একটি জায়গায়: ৩² − ২³ = ১।",i:"অনুমানটি ১৮৪৪ সালে করেন ইউজিন কাতালান। মিহাইলেস্কু বৃত্তীয় ক্ষেত্র তত্ত্ব ব্যবহার করে সম্ভাব্য সব ঘাতের জোড়া একে একে বাদ দেন।"},
+{t:"সসীম সরল গ্রুপের শ্রেণিবিন্যাস",f:"বীজগণিত",y:"প্রায় ২০০৪ (কাজ চলেছে ১৯৫০–এর দশক থেকে)",k:"শত শত গণিতবিদের যৌথ কাজ",q:"প্রতিসাম্যের সব মৌলিক ‘ইট’ (সসীম সরল গ্রুপ) কী কী?",a:"সবই কয়েকটি অসীম পরিবার আর ২৬টি ব্যতিক্রমী গ্রুপের মধ্যে পড়ে। এগুলোর বৃহত্তমটির নাম ‘দানব’ গ্রুপ।",i:"প্রমাণটি দশকের পর দশক ধরে শত শত গবেষণাপত্রে ছড়ানো, কয়েক হাজার পৃষ্ঠার। এটি গণিতের ইতিহাসের সবচেয়ে বড় যৌথ প্রমাণগুলোর একটি।"},
+{t:"পয়েনকারে অনুমান",f:"জ্যামিতি ও টপোলজি",y:"২০০২–২০০৩",k:"গ্রিগরি পেরেলম্যান",q:"বদ্ধ ত্রিমাত্রিক আকারে যেকোনো ফাঁস গুটিয়ে বিন্দু করা গেলে, আকারটি কি ত্রিমাত্রিক গোলকের মতোই?",a:"হ্যাঁ। অনুমানটি ১৯০৪ সালে আঁরি পয়েনকারে করেছিলেন।",i:"পেরেলম্যান রিচি প্রবাহ ব্যবহার করেন, যা আকারকে ধীরে ধীরে মসৃণ করে। প্রবাহে ‘ছিদ্র’ তৈরি হলে তিনি কেটে জোড়া লাগিয়ে এগোন। ক্লে পুরস্কার (১০ লাখ ডলার) তিনি প্রত্যাখ্যান করেন।"}
+];
+var fields=["সব"].concat(P.map(function(p){return p.f}).filter(function(v,i,a){return a.indexOf(v)===i}));
+var cur="সব",q=document.getElementById("q"),list=document.getElementById("list"),chips=document.getElementById("chips"),cnt=document.getElementById("count");
+function bn(n){return String(n).replace(/\d/g,function(d){return "০১২৩৪৫৬৭৮৯"[d]})}
+function render(){
+  var s=q.value.trim().toLowerCase();
+  var r=P.filter(function(p){
+    return (cur==="সব"||p.f===cur)&&(!s||(p.t+p.k+p.y+p.q+p.a).toLowerCase().indexOf(s)>-1);
+  });
+  cnt.textContent=bn(r.length)+"টি সমাধান";
+  list.innerHTML=r.length?r.map(function(p){
+    return "<details><summary><h2>"+p.t+"</h2><span class='yr'>"+p.y+"</span><span class='tag'>"+p.f+" · "+p.k+"</span></summary><dl class='body'><dt>প্রশ্ন</dt><dd>"+p.q+"</dd><dt>উত্তর</dt><dd>"+p.a+"</dd><dt>মূল ধারণা</dt><dd>"+p.i+"</dd></dl></details>";
+  }).join(""):"<div class='empty'>কিছু পাওয়া যায়নি। অন্য শব্দ বা বিভাগ চেষ্টা করুন।</div>";
+}
+fields.forEach(function(f){
+  var b=document.createElement("button");b.type="button";b.textContent=f;b.setAttribute("aria-pressed",f==="সব");
+  b.onclick=function(){cur=f;Array.prototype.forEach.call(chips.children,function(c){c.setAttribute("aria-pressed",c===b)});render()};
+  chips.appendChild(b);
+});
+q.addEventListener("input",render);
+render();
+</script>
+</body>
+</html>
